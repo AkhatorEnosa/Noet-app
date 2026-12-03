@@ -88,3 +88,28 @@ a:-webkit-any-link {
     cursor: pointer;
     text-decoration: underline;
 }
+/* ---------- Landing page ---------- */
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+  font-optical-sizing: auto;
+}
+.font-body,
+.landing {
+  font-family: "Instrument Sans", "Nunito", sans-serif;
+}
+.landing .font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.landing-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes landing-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.landing-marquee {
+  animation: landing-marquee 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee { animation: none; }
+}

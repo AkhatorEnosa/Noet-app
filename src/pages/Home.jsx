@@ -21,7 +21,7 @@ import FullscreenExitRoundedIcon from '@mui/icons-material/FullscreenExitRounded
 import { useSelector } from "react-redux";
 import ColorPallete from "../components/ColorPallete";
 import useUpdateNotes from "../hooks/useUpdateNotes";
-import SignIn from "./SignIn";
+import Landing from "./Landing";
 import useGetUser from "../hooks/useGetUser";
 import Search from "../components/Search";
 import { useDebounce } from "react-use";
@@ -689,7 +689,7 @@ const Home = () => {
   if(error) return  <h3>Error: {error}</h3>
   
   if (stateUser == null && !isPublicNote) {
-    return <SignIn />
+    return <Landing />
   } else if (isPublicNote) {
     return (
       <AnimatePresence>
