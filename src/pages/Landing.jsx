@@ -1,7 +1,10 @@
 /* eslint-disable react/prop-types */
 import { useContext, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence, motion, useMotionValue,
+  // useReducedMotion
+} from "framer-motion";
 import GoogleIcon from "@mui/icons-material/Google";
 import PushPinRoundedIcon from "@mui/icons-material/PushPinRounded";
 import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
@@ -55,29 +58,29 @@ const Eyebrow = ({ children }) => (
 
 /* ---------- Hero product mock ---------- */
 
-const TYPED = "Call Mira about the venue next Friday at 3pm";
+// const TYPED = "Call Mira about the venue next Friday at 3pm";
 
-const useTypewriter = (text, enabled) => {
-  const [out, setOut] = useState(enabled ? "" : text);
-  useEffect(() => {
-    if (!enabled) return;
-    let i = 0;
-    let pause = 0;
-    const id = setInterval(() => {
-      if (i <= text.length) {
-        setOut(text.slice(0, i));
-        i += 1;
-      } else if (pause < 40) {
-        pause += 1;
-      } else {
-        i = 0;
-        pause = 0;
-      }
-    }, 70);
-    return () => clearInterval(id);
-  }, [text, enabled]);
-  return out;
-};
+// const useTypewriter = (text, enabled) => {
+//   const [out, setOut] = useState(enabled ? "" : text);
+//   useEffect(() => {
+//     if (!enabled) return;
+//     let i = 0;
+//     let pause = 0;
+//     const id = setInterval(() => {
+//       if (i <= text.length) {
+//         setOut(text.slice(0, i));
+//         i += 1;
+//       } else if (pause < 40) {
+//         pause += 1;
+//       } else {
+//         i = 0;
+//         pause = 0;
+//       }
+//     }, 70);
+//     return () => clearInterval(id);
+//   }, [text, enabled]);
+//   return out;
+// };
 
 const MockNote = ({ className = "", title, body, pinned, tag, style, delay = 0 }) => (
   <motion.div
@@ -88,7 +91,7 @@ const MockNote = ({ className = "", title, body, pinned, tag, style, delay = 0 }
     className={`rounded-2xl border p-4 shadow-[0_18px_40px_-24px_rgba(28,27,25,0.45)] ${className}`}
   >
     <div className="mb-2 flex items-start justify-between gap-2">
-      <p className="font-display text-[15px] font-semibold leading-snug">{title}</p>
+      <p className="font-bold text-lg leading-tight line-clamp-2">{title}</p>
       {pinned && <PushPinRoundedIcon sx={{ fontSize: 15 }} className="rotate-45 opacity-70" />}
     </div>
     <p className="text-[12.5px] leading-relaxed opacity-75">{body}</p>
@@ -97,9 +100,9 @@ const MockNote = ({ className = "", title, body, pinned, tag, style, delay = 0 }
 );
 
 const HeroMock = () => {
-  const reduce = useReducedMotion();
-  const typed = useTypewriter(TYPED, !reduce);
-  const showChip = typed.length >= TYPED.indexOf("3pm") + 3;
+  // const reduce = useReducedMotion();
+  // const typed = useTypewriter(TYPED, !reduce);
+  // const showChip = typed.length >= TYPED.indexOf("3pm") + 3;
 
   return (
     <div className="relative mx-auto w-full max-w-[560px]">
@@ -110,17 +113,17 @@ const HeroMock = () => {
         transition={{ duration: 1, ease: EASE, delay: 0.25 }}
         className="relative rounded-[28px] border border-[#1c1b19]/10 dark:border-white/10 bg-white/80 dark:bg-[#1f2427]/90 p-4 sm:p-5 shadow-[0_40px_80px_-40px_rgba(28,27,25,0.55)] backdrop-blur"
       >
-        <div className="mb-4 flex items-center gap-2">
+        {/* <div className="mb-4 flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#e0a36a]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#d9cfb8] dark:bg-white/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#d9cfb8] dark:bg-white/20" />
           <div className="ml-3 flex flex-1 items-center gap-2 rounded-full bg-[#f1ede4] dark:bg-white/5 px-3 py-1.5 text-[12px] text-[#1c1b19]/50 dark:text-white/40">
             <SearchRoundedIcon sx={{ fontSize: 14 }} /> Search your notes
           </div>
-        </div>
+        </div> */}
 
         {/* Composer */}
-        <div className="mb-4 rounded-2xl border border-[#255f6f]/30 bg-[#fbfaf6] dark:bg-[#16191b] p-4">
+        {/* <div className="mb-4 rounded-2xl border border-[#255f6f]/30 bg-[#fbfaf6] dark:bg-[#16191b] p-4">
           <p className="font-display text-[15px] font-semibold text-[#1c1b19] dark:text-[#e8e4da]">Wedding planning</p>
           <p className="mt-1 min-h-[40px] text-[13px] leading-relaxed text-[#1c1b19]/75 dark:text-[#e8e4da]/75">
             {typed}
@@ -145,7 +148,7 @@ const HeroMock = () => {
               <FullscreenRoundedIcon sx={{ fontSize: 16 }} />
             </div>
           </div>
-        </div>
+        </div> */}
 
         <div className="grid grid-cols-2 gap-3">
           <MockNote
@@ -367,7 +370,7 @@ const Landing = () => {
           </a>
           <div className="hidden items-center gap-9 text-[14px] text-[#1c1b19]/70 dark:text-[#e8e4da]/70 md:flex">
             {[["features", "Features"], ["how", "How it works"], ["faq", "FAQ"]].map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={scrollTo(id)} className="relative hover:text-[#1c1b19] dark:hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full">
+              <a key={id} href={`#${id}`} onClick={scrollTo(id)} className="relative hover:!text-[#255f6f] dark:!text-[#e8e4da]/80 !text-[#1c1b19]/80 dark:hover:!text-[#7fc0cf] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full !no-underline">
                 {label}
               </a>
             ))}
@@ -423,7 +426,7 @@ const Landing = () => {
             </motion.p>
             <motion.div initial="hidden" animate="show" variants={reveal} custom={3} className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
               <PrimaryButton onClick={handleSignIn} busy={loggingIn}>Start writing, free</PrimaryButton>
-              <a href="#how" onClick={scrollTo("how")} className="group inline-flex items-center gap-2 text-[15px] font-medium text-[#1c1b19]/80 dark:text-[#e8e4da]/80 hover:text-[#255f6f] dark:hover:text-[#7fc0cf]">
+              <a href="#how" onClick={scrollTo("how")} className="group inline-flex items-center gap-2 text-[15px] font-medium hover:!text-[#255f6f] dark:!text-[#e8e4da]/80 !text-[#1c1b19]/80 dark:hover:!text-[#7fc0cf]">
                 See how it works
                 <span className="transition-transform group-hover:translate-y-0.5">↓</span>
               </a>
@@ -471,13 +474,13 @@ const Landing = () => {
             </motion.p>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-8 md:auto-rows-[minmax(200px,auto)]">
+          <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-6">
             {FEATURES.map((f, i) => {
               const Icon = f.icon;
               return (
                 <motion.article
                   key={f.title}
-                  initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }} variants={reveal} custom={i % 3}
+                  initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }} variants={reveal} custom={i * 0.15}
                   className={`group relative overflow-hidden rounded-[26px] border p-7 transition-colors duration-300 ${f.span} ${
                     f.feature
                       ? "border-[#255f6f]/20 bg-[#255f6f] text-[#f3efe6] dark:bg-[#1d4b57]"
@@ -620,9 +623,8 @@ const Landing = () => {
           <span>© {new Date().getFullYear()} WroteNote</span>
         </div>
         <div className="flex gap-6">
-          <a href="#features" onClick={scrollTo("features")} className="hover:text-[#1c1b19] dark:hover:text-white">Features</a>
-          <a href="#faq" onClick={scrollTo("faq")} className="hover:text-[#1c1b19] dark:hover:text-white">FAQ</a>
-          <a href="https://github.com/AkhatorEnosa/Noet-app" target="_blank" rel="noopener noreferrer" className="hover:text-[#1c1b19] dark:hover:text-white">GitHub</a>
+          <a href="#features" onClick={scrollTo("features")} className="hover:!text-[#255f6f] dark:!text-[#e8e4da]/80 !text-[#1c1b19]/80 dark:hover:!text-[#7fc0cf] !no-underline">Features</a>
+          <a href="#faq" onClick={scrollTo("faq")} className="hover:!text-[#255f6f] dark:!text-[#e8e4da]/80 !text-[#1c1b19]/80 dark:hover:!text-[#7fc0cf] !no-underline">FAQ</a>
         </div>
       </footer>
     </div>
