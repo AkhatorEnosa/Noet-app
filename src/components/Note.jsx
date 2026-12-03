@@ -68,14 +68,23 @@ const Note = ({noteId, title, note_value, note_date, updated_at, note_privacy, b
   
   // handle navigation
   const handleNav = useCallback(() => {
-    if (!isEditing && !updating) {
-      navigate(`/?note=${noteId}`, { replace: true });
-    } else {
-      navigate(`/`, { replace: true });
-    }
+      if (!isEditing && !updating) {
+        navigate(`/?note=${noteId}`, { replace: true });
+      } else {
+        navigate(`/`, { replace: true });
+      }
       setToggleAction(false)
 
       // reset states when navigating away from edit mode
+      if (debouncedNoteInput.trim().length < 1) {
+        setGetNote(note_value)
+        setDebouncedNoteInput(note_value)
+        // setGetNoteTitle(title)
+        // setColorOptionValue(bgColor)
+        // setNotePrivacy(note_privacy)
+        setWordCount(note_value.length)
+        setWordStore("")
+      }
       // setGetNote(note_value)
       // setGetNoteTitle(title)
       // setColorOptionValue(bgColor)
@@ -101,6 +110,14 @@ const Note = ({noteId, title, note_value, note_date, updated_at, note_privacy, b
   // debounce note_value input for auto save
   useDebounce(() => {
     if (getNote && isEditing && (getNote.trim() !== debouncedNoteInput.trim() || getNoteTitle.trim() !== debouncedTitleInput.trim() || colorOptionValue !== debouncedColorOption || notePrivacy !== debouncedNotePrivacy) && autoSave == "true" && !updating && !stateLoading) {
+      if (!getNote.trim()) {
+        setGetNote(note_value)
+        setDebouncedNoteInput(note_value)
+
+        setWordCount(note_value.length)
+        setWordStore("")
+        return
+      }
       updateNote(getNoteTitle, getNote, colorOptionValue, notePrivacy, false);
 
       // update debounced states after saving
@@ -148,6 +165,18 @@ const Note = ({noteId, title, note_value, note_date, updated_at, note_privacy, b
         //   "getNoteTitle": getNoteTitle,
         //   "debouncedTitleInput": debouncedTitleInput,
         // })
+
+        if (!getNote.trim()) {
+          toast.error("Note cannot be empty!", {
+            className: "text-xs w-fit pr-24"
+          })
+          setGetNote(note_value)
+          setDebouncedNoteInput(note_value)
+
+          setWordCount(note_value.length)
+          setWordStore("")
+          return
+        }
         updateNote(getNoteTitle, getNote, colorOptionValue, notePrivacy)
       }
       setDebouncedTitleInput(getNoteTitle);
